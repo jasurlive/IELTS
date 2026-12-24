@@ -11,8 +11,7 @@
   --s8: #e34948;
 }
 
-:root[data-theme='dark'],
-:root[data-theme='charcoal'] {
+:root:is([data-theme='dark'], [data-theme='hygge'], [data-theme='spruce'], [data-theme='fjord']) {
   --s1: #3987e5;
   --s2: #d95926;
   --s3: #199e70;
@@ -398,8 +397,7 @@
   --mp-ink: #273142;
 }
 
-:root[data-theme='dark'],
-:root[data-theme='charcoal'] {
+:root:is([data-theme='dark'], [data-theme='hygge'], [data-theme='spruce'], [data-theme='fjord']) {
   --mp-land: #1b2232;
   --mp-sea: #15304f;
   --mp-sea-wave: #224a73;

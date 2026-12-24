@@ -1,105 +1,191 @@
-.home-container {
-  width: 100%;
-  padding: 1.5rem;
-}
+/* home page (pages/Home.tsx): numbers, one tile per way to practise, recent work */
 
-.home-menu {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--border);
+.home {
+  gap: 1.75rem;
+  max-width: 1200px;
 }
 
 .home-title {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-strong);
 }
 
-.home-sub {
-  color: var(--muted);
-}
-
-.home-content {
+.home-heading {
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  padding-top: 1.5rem;
-}
-
-.home-question {
-  font-size: 1.15rem;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text-strong);
 }
 
-.home-choices {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  max-width: 960px;
+.home-heading a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent);
 }
 
-.home-choice {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.4rem;
+/* ---------- numbers ---------- */
+
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--bg-elev);
 }
 
-.home-choice h3 {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--text-strong);
+.home-stat {
+  padding: 0.9rem 1.25rem;
 }
 
-.home-choice p {
+.home-stat + .home-stat {
+  border-left: 1px solid var(--border);
+}
+
+.home-stat dt {
+  font-size: 0.85rem;
   color: var(--muted);
 }
 
-/* buttons sit at the bottom so both cards line up */
-.home-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: auto;
-  padding-top: 0.75rem;
+.home-stat dd {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
 }
 
-.home-card-icon {
+.home-stat small {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ---------- tiles ---------- */
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-height: 210px;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-elev);
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.tile:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.tile:active {
+  transform: scale(0.98);
+}
+
+.tile-icon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 0.25rem;
+  width: 46px;
+  height: 46px;
   border-radius: 12px;
   background: var(--accent-soft);
   color: var(--accent);
   font-size: 1.35rem;
 }
 
-.home-progress {
+.tile-title {
+  margin-top: 0.5rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.tile-text {
+  flex: 1;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.tile-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.tile-arrow {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+/* ---------- recent work ---------- */
+
+.home-recent {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-elev);
+}
+
+.home-recent li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+.home-recent li + li {
+  border-top: 1px solid var(--border);
+}
+
+.home-recent-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-recent time {
+  flex-shrink: 0;
+  font-size: 0.8rem;
   color: var(--muted);
 }
 
-.home-progress a,
-.home-foot a {
-  color: var(--accent);
-}
+/* ---------- footer ---------- */
 
 .home-foot {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  margin-top: auto;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+.home-foot a {
+  color: var(--accent);
 }
 
 .home-links {
@@ -109,6 +195,20 @@
   font-size: 0.95rem;
 }
 
-@media (max-width: 760px) {
-  .home-choices { grid-template-columns: 1fr; }
+@media (max-width: 600px) {
+  .home-stat {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .home-stat dd {
+    font-size: 1.3rem;
+  }
+
+  .tile {
+    min-height: 0;
+  }
+
+  .home-recent li {
+    padding: 0.7rem 0.85rem;
+  }
 }
