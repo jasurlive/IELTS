@@ -12,10 +12,16 @@
     <!-- set theme before first paint so dark mode doesn't flash light -->
     <script>
       try {
-        // %VITE_ENABLE_EXTRA_THEMES% is filled in by Vite from .env
+        // same list as src/lib/themes.ts; %VITE_ENABLE_EXTRA_THEMES% is filled in by Vite from .env
         var themes = ['light', 'dark']
-        if ('%VITE_ENABLE_EXTRA_THEMES%' !== 'false') themes.push('linen', 'fjord', 'matte', 'charcoal', 'paper')
+        if ('%VITE_ENABLE_EXTRA_THEMES%' !== 'false') themes.push('linen', 'matte', 'sage', 'paper', 'hygge', 'spruce', 'fjord')
         var saved = localStorage.getItem('theme')
+        // once: themes renamed in the template update (charcoal is now dark; fjord used to be a light theme)
+        if (!localStorage.getItem('theme-v2')) {
+          saved = { charcoal: 'dark', fjord: 'light' }[saved] || saved
+          if (saved) localStorage.setItem('theme', saved)
+          localStorage.setItem('theme-v2', '1')
+        }
         document.documentElement.dataset.theme =
           themes.indexOf(saved) !== -1
             ? saved

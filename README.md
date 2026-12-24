@@ -6,7 +6,7 @@ A simple place to practise computer-delivered IELTS without getting lost in 200 
 
 - **Writing**: 44 Academic tasks from the Cambridge IELTS books (19 Task 1 graphs, tables, process diagrams and maps, 25 Task 2 essays), all drawn from data, no images. Take a full 60-minute test or practise one task at a time. Drafts save as you type.
 - **Listening & Reading**: an answer sheet for the Cambridge books. Type your answers, paste the key, get your band.
-- **History** of everything you've written, a small **to-do list**, and 7 themes.
+- **History** of everything you've written, a small **to-do list**, and 9 themes.
 
 Everything stays in your browser. No account, no server.
 

@@ -228,8 +228,13 @@
   gap: 0.5rem;
 }
 
+.rules li > svg {
+  flex-shrink: 0;
+}
+
 .rules li:not(:first-child)::before {
   content: '•';
+  flex-shrink: 0;
   width: 1em;
   text-align: center;
   color: var(--accent);

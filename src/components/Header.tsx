@@ -1,8 +1,13 @@
-export default function Header() {
+import type { ReactNode } from "react";
+
+export default function Header({ children }: { children?: ReactNode }) {
   return (
-    <header className="home-menu">
-      <h1 className="home-title">IELTS Live</h1>
-      <span className="home-sub">Computer-delivered IELTS practice</span>
+    <header className="page-head">
+      <div>
+        <h1 className="home-title">IELTS Live</h1>
+        <p className="page-text">Computer-delivered IELTS practice</p>
+      </div>
+      {children}
     </header>
   );
 }
